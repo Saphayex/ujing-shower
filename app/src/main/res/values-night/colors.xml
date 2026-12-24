@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="u_bg">#0D1513</color><color name="u_surface">#1D2B27</color>
+    <color name="u_text">#E4F2EC</color><color name="u_text_secondary">#A9C4BA</color>
+    <color name="u_accent">#8FD5BC</color><color name="u_on_accent">#06372A</color>
+    <color name="u_outline">#4C665E</color>
+</resources>

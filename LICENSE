@@ -1,0 +1,27 @@
+Personal Learning License (non-commercial)
+
+Copyright (c) 2026 Yijia Zhang and contributors
+
+This project is provided for personal learning, research, and personal use
+only. It is not licensed for commercial distribution or commercial use.
+
+You may view, download, build, and run this software for your own personal,
+non-commercial purposes, and modify it for personal use. You may share
+unmodified or modified copies only on a non-commercial basis, provided this
+license and DISCLAIMER.md are included and attribution to the upstream
+community projects is retained.
+
+Commercial use is prohibited, including but not limited to selling the
+software, charging for services based on it, advertising monetization, and
+operating it on behalf of others for profit.
+
+Why not MIT: the protocol scheme is based on the public community projects
+SchedR / youwu, whose authors require non-commercial use (see
+docs/references/SchedR-USE-POLICY.md). An MIT grant would permit commercial
+use and conflict with that upstream policy, so this project uses the
+non-commercial terms above instead. Upstream components remain under their
+original licenses as reproduced in docs/references/.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR
+OTHER LIABILITY ARISING FROM THE USE OF THIS SOFTWARE. See DISCLAIMER.md.
