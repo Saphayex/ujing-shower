@@ -4,6 +4,16 @@
 
 > 非官方客户端，与 U净 / 美的无关。接口方案基于公开社区仓库，仅供个人学习与自用，不作商用分发；可能被服务方变更或风控，使用风险自负。详见 [DISCLAIMER.md](DISCLAIMER.md)。
 
+## 下载
+
+[下载 v1.0.0 APK](https://github.com/Saphayex/ujing-shower/releases/tag/v1.0.0)（正式签名，Android 16+ / minSdk 36）。
+
+已真机验证全链路：登录、查询、激活/取消、实际出水与扣费（2026-12-25）。
+
+| 主界面（浅色） | 主界面（深色） | 桌面小组件 |
+|---|---|---|
+| ![主界面浅色](docs/images/main-light.png) | ![主界面深色](docs/images/main-dark.png) | ![桌面小组件](docs/images/widget-light.png) |
+
 ## 功能
 
 - 短信验证码登录，会话以 Android Keystore 加密保存在本机
