@@ -1,14 +1,17 @@
 # 洗浴快捷（U净一键洗澡码）
 
-个人非商业的原生 Android 校园浴室工具：查空闲浴位与余额、选时长一键激活用水码、桌面小组件两步确认激活/取消。当前适配西北农林科技大学南校区（男生浴室-一层 / 女生浴室-二层），目标机型 iQOO Neo10 Pro+（Android 17），minSdk 36。
+个人非商业的原生 Android 校园浴室工具：查空闲浴位与余额、选时长一键激活用水码、桌面小组件两步确认激活/取消。当前适配西北农林科技大学南校区（男生浴室-一层 / 女生浴室-二层）。提供 Android 16+ 标准版与 Android 10+ 旧版本 Android 兼容版。
 
 > 非官方客户端，与 U净 / 美的无关。接口方案基于公开社区仓库，仅供个人学习与自用，不作商用分发；可能被服务方变更或风控，使用风险自负。详见 [DISCLAIMER.md](DISCLAIMER.md)。
 
 ## 下载
 
-[下载 v1.0.0 APK](https://github.com/Saphayex/ujing-shower/releases/tag/v1.0.0)（正式签名，Android 16+ / minSdk 36）。
+- 标准版：[下载 v1.0.0 APK](https://github.com/Saphayex/ujing-shower/releases/tag/v1.0.0)（正式签名，Android 16+ / minSdk 36）
+- 旧版本 Android 兼容版：[下载 v1.0.1-compat APK](https://github.com/Saphayex/ujing-shower/releases/tag/v1.0.1-compat)（正式签名，Android 10+ / minSdk 29）
 
-已真机验证全链路：登录、查询、激活/取消、实际出水与扣费（2026-12-25）。
+Android 16 及以上建议使用标准版；Android 10–15 使用兼容版。两版核心功能一致，Android 10–11 的桌面小组件使用完整布局。
+
+标准版已真机验证全链路：登录、查询、激活/取消、实际出水与扣费（2026-12-25）。
 
 | 主界面（浅色） | 主界面（深色） | 桌面小组件 |
 |---|---|---|
@@ -31,6 +34,12 @@
 ./scripts/bootstrap-android.sh   # 首次部署工具链（联网下载官方 SDK）
 ./scripts/build-debug.sh         # 构建 APK 到 build/<version>/
 sh scripts/backend-tests/run.sh  # 宿主机回归测试
+```
+
+旧版本 Android 兼容版构建：
+
+```sh
+MIN_SDK=29 VERSION_CODE=101 VERSION_NAME=1.0.1-compat APK_NAME=ujing-shower-1.0.1-compat.apk OUT_DIR=build/1.0.1-compat ./scripts/build-debug.sh
 ```
 
 调试签名在本地首次构建时生成，不在仓库内；不同签名的包不能覆盖安装。
