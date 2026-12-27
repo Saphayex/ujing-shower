@@ -46,6 +46,13 @@ public final class ShowerWidgetProvider extends AppWidgetProvider {
         for (int id : ids) update(context, manager, id);
     }
 
+    // Resize (incl. API 29/30 hosts without responsive RemoteViews): re-render
+    // from trusted published state; options bundle is never trusted for sizing.
+    @Override public void onAppWidgetOptionsChanged(Context context,
+            AppWidgetManager manager, int id, android.os.Bundle options) {
+        update(context, manager, id);
+    }
+
     @Override public void onReceive(Context context, Intent intent) {
         super.onReceive(context, intent);
         if (!ACTION.equals(intent.getAction())) return;

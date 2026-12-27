@@ -23,7 +23,7 @@ if [[ -d "$SOURCE/res" ]] && find "$SOURCE/res" -type f -print -quit | grep -q .
 fi
 if [[ -d "$SOURCE/assets" ]]; then AAPT_FLAGS+=(-A "$SOURCE/assets"); fi
 "$BUILD_TOOLS/aapt2" link -o "$WORK/base.apk" -I "$ANDROID_JAR" \
-    --manifest "$SOURCE/AndroidManifest.xml" --min-sdk-version 36 --target-sdk-version 37 \
+    --manifest "$SOURCE/AndroidManifest.xml" --min-sdk-version "${MIN_SDK:-36}" --target-sdk-version "${TARGET_SDK:-37}" \
     --version-code "${VERSION_CODE:-100}" --version-name "${VERSION_NAME:-1.0.0}" \
     --java "$WORK/gen" --auto-add-overlay "${AAPT_FLAGS[@]}"
 mapfile -d '' SOURCES < <(find "$SOURCE/java" "$WORK/gen" -type f -name '*.java' -print0)
@@ -32,7 +32,7 @@ if [[ "${#SOURCES[@]}" -eq 0 ]]; then echo 'No Java sources.' >&2; exit 3; fi
 java -m jdk.compiler/com.sun.tools.javac.Main -source 8 -target 8 -Xlint:-options -encoding UTF-8 \
     -bootclasspath "$BUILD_TOOLS/core-lambda-stubs.jar:$ANDROID_JAR" -d "$WORK/classes" "${SOURCES[@]}"
 java -m jdk.jartool/sun.tools.jar.Main --create --file "$WORK/classes.jar" -C "$WORK/classes" .
-java -cp "$BUILD_TOOLS/lib/d8.jar" com.android.tools.r8.D8 --min-api 36 --lib "$ANDROID_JAR" \
+java -cp "$BUILD_TOOLS/lib/d8.jar" com.android.tools.r8.D8 --min-api "${MIN_SDK:-36}" --lib "$ANDROID_JAR" \
     --output "$WORK/dex" "$WORK/classes.jar"
 (cd "$WORK/dex"; zip -q -0 "$WORK/base.apk" classes*.dex)
 "$BUILD_TOOLS/zipalign" -f -p 4 "$WORK/base.apk" "$WORK/aligned.apk"
@@ -47,7 +47,7 @@ if [[ ! -f "$KEYSTORE" ]]; then
      -alias androiddebugkey -storetype PKCS12 -storepass android -keypass android -keyalg RSA \
      -keysize 3072 -validity 3650 -dname 'CN=Local Debug, O=Test, C=CN' >/dev/null)
 fi
-APK="$OUT/ujing-shower-1.0.0.apk"
+APK="$OUT/${APK_NAME:-ujing-shower-1.0.0.apk}"
 "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" \
     --ks-pass "pass:$KEY_PASS" --key-pass "pass:$KEY_PASS" --out "$WORK/signed.apk" "$WORK/aligned.apk"
 "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$WORK/signed.apk" > "$WORK/verify.txt"

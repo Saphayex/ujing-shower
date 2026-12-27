@@ -79,7 +79,9 @@ public final class SignInPanel {
         EditText e=new EditText(ctx);e.setSaveEnabled(false);e.setSaveFromParentEnabled(false);
         e.setSingleLine(true);e.setHint(label);e.setTextSize(17);e.setMinHeight(ui.dp(50));
         e.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
-        e.setImportantForContentCapture(View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS);
+        // API 30+ only; minSdk 29 hosts skip content-capture opt-out.
+        if (android.os.Build.VERSION.SDK_INT >= 30)
+            e.setImportantForContentCapture(View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS);
         e.setInputType(code?InputType.TYPE_CLASS_NUMBER|InputType.TYPE_NUMBER_VARIATION_PASSWORD:InputType.TYPE_CLASS_PHONE);
         e.setImeOptions(EditorInfo.IME_ACTION_DONE|EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
         e.setFilters(new InputFilter[]{new InputFilter.LengthFilter(max)});

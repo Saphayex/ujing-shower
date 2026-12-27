@@ -1,5 +1,6 @@
 package com.dot.ujingshower;
 
+import android.os.Build;
 import android.util.SizeF;
 import android.util.TypedValue;
 import android.view.View;
@@ -63,6 +64,8 @@ public final class WidgetCodePresentation {
 
     /** API 31+ chooses matching viewport. No generated bitmaps or content-based sizing. */
     public static RemoteViews responsive(RemoteViews full, RemoteViews compact) {
+        // Size-map RemoteViews constructor is API 31+; older hosts get the full layout.
+        if (Build.VERSION.SDK_INT < 31) return full;
         Map<SizeF, RemoteViews> variants = new LinkedHashMap<>();
         for (int[] b : BUCKETS) {
             variants.put(new SizeF(b[0], b[1]), sizedCopy(b[0] < 326 ? compact : full, b[2]));
